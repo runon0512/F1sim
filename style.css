@@ -1,0 +1,99 @@
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f4f4f9;
+    color: #333;
+    padding: 20px;
+}
+
+h1 {
+    color: #e10600; 
+    text-align: center;
+}
+
+.controls {
+    text-align: center;
+    margin-bottom: 30px;
+    padding: 15px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* レイアウト調整: 3つのセクションを横に並べる */
+#standings-container {
+    display: flex;
+    justify-content: space-between;
+    max-width: 1200px; 
+    margin: 0 auto 30px auto; /* グラフとの間にスペースを追加 */
+    gap: 15px;
+}
+
+#drivers-section, #constructors-section, #statistics-section {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    flex: 1; /* 親要素の幅に合わせて柔軟に広がる */
+    min-width: 30%; /* 最小幅を設定 */
+    overflow-x: auto; /* テーブルがはみ出す場合の対応 */
+}
+
+/* 小さな画面では縦に並べる */
+@media (max-width: 1250px) {
+    #standings-container {
+        flex-direction: column;
+    }
+    #drivers-section, #constructors-section, #statistics-section {
+        min-width: 100%;
+    }
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 0;
+}
+
+th, td {
+    padding: 8px 10px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    font-size: 14px;
+}
+
+th {
+    background-color: #e10600;
+    color: white;
+    font-weight: bold;
+    white-space: nowrap; /* ヘッダーが折り返されないように */
+}
+
+#driver-stats th {
+    font-size: 12px;
+}
+
+tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+tr:hover {
+    background-color: #f0f0f0;
+}
+
+/* 上位3チーム/ドライバーの強調 */
+#drivers-standings tbody tr:nth-child(1), #constructors-standings tbody tr:nth-child(1) { background-color: #ffc107; font-weight: bold; } 
+#drivers-standings tbody tr:nth-child(2), #constructors-standings tbody tr:nth-child(2) { background-color: #c0c0c0; } 
+#drivers-standings tbody tr:nth-child(3), #constructors-standings tbody tr:nth-child(3) { background-color: #cd7f32; } 
+
+/* グラフコンテナ */
+#graph-container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
